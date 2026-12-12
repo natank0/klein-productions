@@ -25,9 +25,9 @@
   --hero-bg: #0c090e;
   --field: #150f18;
   --line: #3a2f3a;
-  --line-strong: #6b5a5f;
+  --line-strong: #7a686e;   /* גבול רכיב: לפחות 3:1 מול הרקע והמשטח */
   --control: #8d7f86;
-  --wave-tone: #4a3a22;
+  --wave-tone: #5a4628;     /* עיטור בלבד, זהב עמום */
   --wa: #1f7a4f;            /* ירוק וואטסאפ – מוסכמה מוכרת */
   --wa-hover: #1a6a44;
   --danger: #ff8f80;
@@ -57,6 +57,10 @@ button { cursor: pointer; }
 h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
 p { margin: 0; }
 bdi { unicode-bidi: isolate; }
+/* רכיבים מקוריים ובחירת טקסט בצבעי הפלטה הכהה */
+html { accent-color: var(--signal); scrollbar-color: var(--line-strong) var(--card); }
+::selection { color: var(--on-signal); background: var(--signal); }
+option, optgroup { color: var(--ink); background: var(--field); }
 .icon { width: 1.2em; height: 1.2em; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sprite { position: absolute; }
@@ -231,7 +235,7 @@ main [tabindex="-1"]:focus { outline: none; }
 .navigation-link bdi { white-space: nowrap; }
 /* הסמל הרשמי של כל שירות: קובץ מקומי בצבעיו המקוריים, בלי filter וביחס המקורי */
 .navigation-link img { width: 24px; height: 24px; flex: 0 0 auto; object-fit: contain; }
-.location-map { overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--surface); }
+.location-map { overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line-strong); background: var(--surface); }
 .location-map iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* שאלות: כותרת מימין ורשימה משמאל במחשב */
@@ -267,6 +271,10 @@ main [tabindex="-1"]:focus { outline: none; }
 input, select, textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--control); border-radius: var(--radius); background: var(--field); direction: rtl; }
 input[type="tel"] { direction: ltr; text-align: right; }
 textarea { min-height: 110px; resize: vertical; }
+/* מילוי אוטומטי של הדפדפן: בלי רקע בהיר על שדה כהה */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: inset 0 0 0 100px var(--field); transition: background-color 9999s; }
+::placeholder { color: var(--ink-soft); opacity: 1; }
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.85; cursor: pointer; }
 input:focus, select:focus, textarea:focus { border-color: var(--signal); outline: 3px solid var(--signal); outline-offset: 1px; }
 input:disabled { background: var(--surface); color: var(--ink-soft); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
