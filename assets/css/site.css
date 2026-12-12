@@ -1,6 +1,6 @@
 /* קליין הפקות – גיליון סגנונות משותף
-   שפה עיצובית: קטלוג ציוד מקצועי בזהב על רקע כהה, כמו בלוגו.
-   הצבע מבהיר היררכיה ומצבי פעולה; הקווים והטיפוגרפיה שומרים על האופי המדויק. */
+   שפה עיצובית: רקע כהה, טקסט שמנת, וזהב רק לפעולה הראשית (ולמקורות הצליל בתרשים).
+   כותרות בגופן תצוגה עברי (Frank Ruhl Libre), טקסט רץ ב-Plex. קווים ניטרליים, בלי עיטורים. */
 
 /* גופן: IBM Plex Sans Hebrew (רישיון OFL, assets/fonts/OFL.txt), מקומי בלבד, בשני משקלים.
    קובץ עברי וקובץ לטיני מצומצם (ספרות, סימנים ושמות מותגים) לכל משקל; הדפדפן טוען רק מה שמופיע בדף.
@@ -8,6 +8,7 @@
 @font-face { font-family: "Plex Hebrew"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/plex-hebrew-400.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Plex Hebrew"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/plex-hebrew-600.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Plex Hebrew"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/plex-latin-400.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Frank Ruhl"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/frank-ruhl-hebrew-500.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Plex Hebrew"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/plex-latin-600.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2212; }
 
 :root {
@@ -18,7 +19,7 @@
   --ink-soft: #c2b8c4;
   --signal: #d4a64f;
   --signal-hover: #f1d48a;
-  --signal-tint: #2a2118;
+  --signal-tint: #241d27;   /* ריחוף: משטח ניטרלי, לא זהב */
   --on-signal: #1a1206;
   --surface: #1b1520;
   --card: #120e14;
@@ -27,10 +28,10 @@
   --line: #3a2f3a;
   --line-strong: #7a686e;   /* גבול רכיב: לפחות 3:1 מול הרקע והמשטח */
   --control: #8d7f86;
-  --wave-tone: #5a4628;     /* עיטור בלבד, זהב עמום */
   --wa: #1f7a4f;            /* ירוק וואטסאפ – מוסכמה מוכרת */
   --wa-hover: #1a6a44;
   --danger: #ff8f80;
+  --font-display: "Frank Ruhl", "David Libre", "Times New Roman", serif;
   --font: "Plex Hebrew", "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", system-ui, -apple-system, Arial, sans-serif;
 
   /* מרווחים: סולם אחד לכל האתר */
@@ -55,6 +56,8 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+/* כותרות תצוגה: משקל אחד (500), בלי הדגשה מלאכותית */
+h1, h2, .event-wide-head h3, .group-title, .catalog-title, .footer-name, .brand-name { font-family: var(--font-display); font-weight: 500 !important; letter-spacing: 0; }
 p { margin: 0; }
 bdi { unicode-bidi: isolate; }
 /* רכיבים מקוריים ובחירת טקסט בצבעי הפלטה הכהה */
@@ -80,10 +83,10 @@ main [tabindex="-1"]:focus { outline: none; }
 .btn-primary:hover { background: var(--signal-hover); }
 .btn-wa { color: #fff; background: var(--wa); }
 .btn-wa:hover { background: var(--wa-hover); }
-.btn-line { color: var(--signal); border-color: var(--signal); background: var(--card); }
-.btn-line:hover { box-shadow: inset 0 0 0 1px var(--signal); background: var(--signal-tint); }
+.btn-line { color: var(--ink); border-color: var(--line-strong); background: transparent; }
+.btn-line:hover { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--signal-tint); }
 .btn-sm { min-height: 44px; padding: 8px 16px; font-size: 0.95rem; }
-.link-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--signal); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap; }
+.link-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap; }
 .link-cta::after { content: "←"; display: inline-block; text-decoration: none; transition: transform 150ms ease; }
 .link-cta:hover { text-decoration-thickness: 2px; }
 .link-cta:hover::after { transform: translateX(-3px); }
@@ -96,7 +99,7 @@ main [tabindex="-1"]:focus { outline: none; }
 .brand img { width: 44px; height: 44px; border-radius: 8px; }
 .brand .brand-symbol { display: block; width: 44px; height: 44px; object-fit: contain; border-radius: 0; flex: 0 0 auto; }
 .brand-name { font-size: 1.2rem; font-weight: 600; line-height: 1.15; }
-.brand-name small { display: block; color: var(--ink-soft); font-size: 0.78rem; font-weight: 400; }
+.brand-name small { display: block; font-family: var(--font); color: var(--ink-soft); font-size: 0.78rem; font-weight: 400; }
 .site-nav { margin-inline-start: auto; }
 .nav-links { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius); font-size: 0.97rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
@@ -109,60 +112,56 @@ main [tabindex="-1"]:focus { outline: none; }
 .menu-toggle { display: none; width: 46px; height: 46px; place-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); }
 .menu-toggle .icon { width: 22px; height: 22px; }
 
-/* מסך פתיחה: גוף הפתיחה מימין, מקבץ הראיות משמאל. מיושר לימין ולא ממורכז.
-   עיטור יחיד: צורת גל של הקלטה. פסים של 2px בפסיעה של 8px, ראש שטוח, קואורדינטות שלמות, ומראה מדויקת סביב מרכז העמוד.
-   הגל עולה מקו התחתון של הפתיחה ומקו התחתון של הסיום, כך שהעמוד נפתח ונסגר באותו סימן.
-   המרווח התחתון של שני המקטעים = גובה הגל + מרווח קבוע, כדי שהגל לעולם לא ייגע בטקסט.
-   שלושה קבצים לפי רוחב המסך (480/1024/1600), מוצגים ברוחבם הטבעי וממורכזים: הפסים לא נמתחים. */
-.hero { --wave-h: 64px; position: relative; isolation: isolate; overflow: hidden; padding: clamp(40px, 6vw, 88px) 0 calc(var(--wave-h) + 40px); color: var(--ink); background: var(--hero-bg); border-bottom: 1px solid var(--line); }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-7); align-items: end; }
-.hero h1 { max-width: 13em; margin: 0; color: var(--ink); font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+
+/* מסך פתיחה: מימין הכותרת והפעולות, משמאל תרשים של אולם חתונות ופיזור הרמקולים בו.
+   התרשים הוא הסימן של האתר: הוא מראה איך חושבים על הגברה לחתונה, ולא מעטר. */
+.hero { position: relative; padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 6vw, 80px); color: var(--ink); background: var(--hero-bg); border-bottom: 1px solid var(--line); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7); align-items: center; }
+.hero h1 { max-width: 12em; margin: 0; color: var(--ink); font-size: var(--fs-h1); line-height: 1.1; }
 .hero-lead { max-width: 52ch; text-wrap: pretty; margin-top: var(--s-4); color: var(--ink-soft); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem); line-height: 1.75; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
 .hero-actions.is-nav-obscured { visibility: hidden !important; transition: none !important; }
-/* שלוש העובדות: ותק, ציוד ומיקום. רשימה עם קו פתיחה כחול וקווי הפרדה, לא שלוש קוביות */
-.hero-proof { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--signal); }
-.hero-proof li { display: flex; flex-direction: column; gap: 2px; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
-.hero-proof strong { color: var(--ink); font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
-.hero-proof span { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; }
+/* שלוש העובדות בשורה שקטה מתחת לפעולות, לא כמקבץ "ראיות" */
+.hero-meta { display: flex; flex-wrap: wrap; gap: 4px 0; margin: var(--s-5) 0 0; padding: var(--s-3) 0 0; list-style: none; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.95rem; }
+.hero-meta li { display: inline-flex; align-items: center; }
+.hero-meta li + li::before { content: ""; width: 1px; height: 1em; margin-inline: 14px; background: var(--line-strong); }
 .proof-brands { letter-spacing: 0.03em; }
-/* כתובת המחסן היא קישור לפרק המחסן: קו תחתון מתחת לכתובת */
-.hero-area { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; color: inherit; text-decoration: none; }
-.hero-area strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.hero-area:hover strong { text-decoration-thickness: 2px; }
+.hero-area { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.hero-area:hover { text-decoration-thickness: 2px; }
+
+/* תרשים האולם: קווים ניטרליים, רמקולים בזהב, טבעות כיסוי שקופות */
+.hero-plan { margin: 0; }
+.plan { display: block; width: 100%; height: auto; overflow: visible; }
+.plan-hall, .plan-zone, .plan-stage, .plan-floor, .plan-chuppah { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plan-zone { stroke-dasharray: 5 5; }
+.plan-floor { fill: var(--surface); stroke: var(--line); }
+.plan-chuppah { stroke: var(--ink-soft); }
+.plan-divider { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 5 5; }
+.plan-spk { fill: var(--signal); }
+.plan-ring { fill: none; stroke: var(--signal); stroke-width: 1; opacity: 0.35; }
+.plan-mic { fill: none; stroke: var(--signal); stroke-width: 2; }
+.plan-label { fill: var(--ink); font-family: var(--font); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.plan-small { fill: var(--ink-soft); font-size: 14px; }
+.hero-plan figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: var(--s-3); color: var(--ink-soft); font-size: 0.9rem; }
+.plan-key { display: inline-flex; align-items: center; gap: 8px; }
+.plan-key-spk { width: 8px; height: 12px; border-radius: 2px; background: var(--signal); }
+.plan-key-div { width: 22px; border-top: 2px dashed var(--ink-soft); }
+.plan-note { flex-basis: 100%; }
 
 /* מקטעים */
 .section { padding: var(--section-y) 0; }
 .section-tint { background: var(--surface); border-block: 1px solid var(--line); }
 
-.wave-edge::after { content: none; }
-@supports ((mask-image: none) or (-webkit-mask-image: none)) {
-  .wave-edge::after {
-    content: ""; position: absolute; inset-inline: 0; bottom: 0; z-index: -1; height: var(--wave-h); pointer-events: none;
-    background: var(--wave-tone);
-    /* גודל המסכה ברוחב קבוע (1600px), ממורכזת: הפסים נשארים 2px בכל מסך ולא נמתחים; רק הגובה משתנה */
-    -webkit-mask: url("../img/wave-meter-1600.svg") center bottom / 1600px var(--wave-h) no-repeat;
-    mask: url("../img/wave-meter-1600.svg") center bottom / 1600px var(--wave-h) no-repeat;
-  }
-  @media (max-width: 1100px) {
-    .wave-edge::after { -webkit-mask-image: url("../img/wave-meter-1024.svg"); mask-image: url("../img/wave-meter-1024.svg"); -webkit-mask-size: 1024px var(--wave-h); mask-size: 1024px var(--wave-h); }
-  }
-  @media (max-width: 600px) {
-    .wave-edge::after { -webkit-mask-image: url("../img/wave-meter-480.svg"); mask-image: url("../img/wave-meter-480.svg"); -webkit-mask-size: 480px var(--wave-h); mask-size: 480px var(--wave-h); }
-  }
-}
 /* הסיום: הגל עולה מהקו שמפריד בינו לבין הפוטר. הקו הזה שייך לפוטר, ולכן אין לסיום קו תחתון משלו (בלי קו כפול) */
-.closing { --wave-h: 56px; position: relative; isolation: isolate; overflow: hidden; padding-bottom: calc(var(--wave-h) + 56px); color: var(--ink); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 0; }
+.closing { position: relative; color: var(--ink); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 0; }
 
 /* כותרות מדורים: מיושרות לימין, כמו התוכן העברי שתחתיהן */
 .section-head { max-width: 760px; margin: 0 0 var(--s-6); }
-.section-title { margin: 0; color: var(--ink); font-size: var(--fs-h2); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
-.section-title::after { content: ""; display: block; width: 52px; height: 4px; margin-top: 12px; border-radius: 99px; background: var(--signal); }
-.closing .section-title::after { margin-inline: auto; }
+.section-title { margin: 0; color: var(--ink); font-size: var(--fs-h2); line-height: 1.15; }
 .section-lead { max-width: 56ch; margin-top: var(--s-2); color: var(--ink-soft); font-size: 1.0625rem; }
 
 /* חתונות וחופות: קו פתיחה בצבע הפעולה, שתי עמודות פתוחות בלי מסגרת */
-.event-wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-4) var(--s-6); padding-top: var(--s-5); border-top: 3px solid var(--signal); }
+.event-wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-4) var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
 .event-wide-head { display: flex; flex-direction: column; align-items: flex-start; }
 .event-wide-head h3 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem); font-weight: 600; }
 .event-wide-head p { max-width: 38ch; margin-top: var(--s-2); color: var(--ink-soft); font-size: 1.08rem; }
@@ -170,21 +169,25 @@ main [tabindex="-1"]:focus { outline: none; }
 .event-wide-head .wedding-note { margin-top: var(--s-3); font-size: 0.97rem; }
 .event-wide-body h4 { margin: 0 0 var(--s-2); color: var(--ink-soft); font-size: 0.97rem; font-weight: 600; }
 /* ארבעה צרכי תכנון בחתונה, ברשת 2×2 בלי מספור: תוכן מקצועי, לא "שלבים" */
-.wedding-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); margin: 0; }
-.wedding-spec div { padding: var(--s-3) 0 var(--s-4); border-top: 1px solid var(--line); }
-.wedding-spec dt { font-size: 1.125rem; font-weight: 600; }
-.wedding-spec dd { margin: 4px 0 0; color: var(--ink-soft); }
+/* מהלך החתונה: שלושה שלבים לפי סדר הערב, מחוברים בקו, ועזרת הנשים כרצועה לאורך כולם. בלי מספרים */
+.wedding-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-4); margin: 0; }
+.wedding-flow > div { position: relative; padding: var(--s-4) 0 var(--s-3); border-top: 1px solid var(--line-strong); }
+.wedding-flow > div:not(.flow-span)::before { content: ""; position: absolute; top: -6px; inset-inline-start: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+.wedding-flow dt { font-size: 1.125rem; font-weight: 600; }
+.wedding-flow dd { margin: 4px 0 0; color: var(--ink-soft); }
+.wedding-flow .flow-span { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px var(--s-4); margin-top: var(--s-2); padding: var(--s-3) var(--s-3); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.wedding-flow .flow-span dd { margin: 0; }
 
 /* ארבעה סוגי אירועים נוספים: שורות עם קווי הפרדה, לא כרטיסים */
-.group-title { margin: var(--s-7) 0 0; padding-bottom: var(--s-2); border-bottom: 2px solid var(--signal); color: var(--ink); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
+.group-title { margin: var(--s-7) 0 0; padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-strong); color: var(--ink); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
 .entries { margin: 0; padding: 0; list-style: none; }
 .entries > li { border-bottom: 1px solid var(--line); }
 .entry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 13.5rem; gap: var(--s-3) var(--s-5); align-items: start; padding: var(--s-4) 0; }
 .entry-head h4 { margin: 0; font-size: var(--fs-h3); font-weight: 600; }
 .entry-head p { max-width: 46ch; margin-top: 6px; color: var(--ink-soft); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0; padding: 4px 0 0; list-style: none; }
-.tag { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--signal); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease; }
-.tag:hover { border-color: var(--signal); background: var(--signal-tint); }
+.tag { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease; }
+.tag:hover { border-color: var(--ink); background: var(--signal-tint); }
 .tag:hover { transform: translateY(-1px); }
 /* התגיות הן קישורים לטופס: חץ קטן מסמן שהן לחיצות (השם הנגיש בא מ-aria-label) */
 .tag::after { content: "←"; margin-inline-start: 6px; color: var(--ink-soft); font-weight: 600; }
@@ -200,9 +203,11 @@ main [tabindex="-1"]:focus { outline: none; }
 .gear dt { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
 .gear dd { margin: 6px 0 0; color: var(--ink-soft); }
 .gear bdi { white-space: nowrap; }
-.gear-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
-.gear-main > div { padding-top: var(--s-3); border-top: 3px solid var(--signal); }
-.gear-main .gear-brands { margin-top: var(--s-2); color: var(--ink); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.03em; }
+/* מפרט כמו דף טכני: שורה לכל קבוצה – שם, שימוש ויצרנים – בקווים דקים */
+.gear-main { display: grid; border-top: 1px solid var(--ink-soft); }
+.gear-main > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--s-1) var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.gear-main dd { margin: 0; }
+.gear-main .gear-brands { color: var(--ink); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 /* יצרנים כרשימה עם רווח קבוע (Cluster, Every Layout): כששורה נשברת לא נשארת נקודה מפרידה תלויה בסופה */
 .brand-list { display: flex; flex-wrap: wrap; gap: 2px var(--s-3); margin: 0; padding: 0; list-style: none; }
 .gear-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); margin-top: var(--s-5); }
@@ -225,13 +230,13 @@ main [tabindex="-1"]:focus { outline: none; }
 .location-text .section-title { margin-bottom: var(--s-4); }
 .location-benefit { max-width: 46ch; margin-top: var(--s-3); color: var(--ink-soft); }
 .map-fallback { max-width: 48ch; margin-top: var(--s-2); color: var(--ink-soft); font-size: 0.91rem; }
-.address-card { display: flex; align-items: center; gap: 14px; padding: var(--s-3); border: 1px solid var(--line); border-inline-start: 4px solid var(--signal); border-radius: var(--radius); background: var(--signal-tint); font-style: normal; }
+.address-card { display: flex; align-items: center; gap: 14px; padding: var(--s-3); border: 1px solid var(--line); border-inline-start: 3px solid var(--ink); border-radius: var(--radius); background: var(--signal-tint); font-style: normal; }
 .address-card > .icon { width: 28px; height: 28px; color: var(--ink); }
 .address-card strong { display: block; font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 600; line-height: 1.3; }
 .address-card span span { display: block; color: var(--ink-soft); font-size: 0.95rem; }
 .nav-apps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
 .navigation-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 52px; padding: 8px 14px; border: 1px solid var(--control); border-radius: var(--radius); color: var(--ink); background: var(--card); font-weight: 600; line-height: 1.25; text-decoration: none; transition: border-color 150ms ease, box-shadow 150ms ease; }
-.navigation-link:hover { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); background: var(--signal-tint); }
+.navigation-link:hover { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--signal-tint); }
 .navigation-link bdi { white-space: nowrap; }
 /* הסמל הרשמי של כל שירות: קובץ מקומי בצבעיו המקוריים, בלי filter וביחס המקורי */
 .navigation-link img { width: 24px; height: 24px; flex: 0 0 auto; object-fit: contain; }
@@ -258,7 +263,7 @@ main [tabindex="-1"]:focus { outline: none; }
 .contact-list .icon { width: 22px; height: 22px; color: var(--ink); }
 .contact-list strong { display: block; color: var(--ink); font-size: 1.05rem; }
 .contact-list span { color: var(--ink-soft); font-size: 0.92rem; }
-.order-form { min-width: 0; overflow-wrap: anywhere; padding: var(--s-5); border: 1px solid var(--line); border-top: 4px solid var(--signal); border-radius: var(--radius); background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / 40%); }
+.order-form { min-width: 0; overflow-wrap: anywhere; padding: var(--s-5); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / 40%); }
 .form-hint { margin-bottom: var(--s-3); color: var(--ink-soft); font-size: 0.95rem; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
 .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
@@ -282,11 +287,11 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .check { position: relative; display: inline-flex; max-width: 100%; }
 .check input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
 .check span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--control); border-radius: var(--radius); background: var(--field); font-size: 0.95rem; }
-.check.is-suggested span { border-style: dashed; border-color: var(--signal); background: var(--surface); }
-.check.is-suggested span::after { content: "•"; margin-inline-start: 6px; color: var(--signal); font-weight: 600; }
-.check input:checked + span { color: var(--on-signal); border-style: solid; border-color: var(--signal); background: var(--signal); font-weight: 600; }
-.check input:checked + span::before { content: "✓"; margin-inline-end: 6px; color: var(--on-signal); }
-.check input:checked + span::after { color: var(--on-signal); }
+.check.is-suggested span { border-style: dashed; border-color: var(--ink); background: var(--surface); }
+.check.is-suggested span::after { content: "•"; margin-inline-start: 6px; color: var(--ink); font-weight: 600; }
+.check input:checked + span { color: var(--ink); border-style: solid; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--signal-tint); font-weight: 600; }
+.check input:checked + span::before { content: "✓"; margin-inline-end: 6px; color: var(--ink); }
+.check input:checked + span::after { color: var(--ink); }
 .check input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
 .date-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); }
 .date-row input { flex: 1 1 11rem; width: auto; }
@@ -330,7 +335,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .closing-alt a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
 
 /* פוטר – לבן, ונפתח בקו כחול שממנו עולה הגל של הסיום. שלוש עמודות; קישורים עם קו תחתון, כדי שיובחנו מהטקסט */
-.footer { padding: var(--s-6) 0 var(--s-5); color: var(--ink); background: var(--card); border-top: 2px solid var(--signal); }
+.footer { padding: var(--s-6) 0 var(--s-5); color: var(--ink); background: var(--card); border-top: 1px solid var(--line-strong); }
 .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
 .footer-name { margin: 0 0 6px; font-size: 1.3rem; font-weight: 600; }
 .footer address { margin-bottom: 4px; font-style: normal; font-weight: 600; }
@@ -357,7 +362,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .contact-list .icon { width: 18px; height: 18px; }
   .contact-list strong { display: inline-block; }
   .contact-list strong + span { margin-inline-start: 5px; }
-  .gear-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gear-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -368,7 +372,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-  .hero-proof { max-width: 640px; }
+  .hero-plan { max-width: 560px; }
   .event-wide { grid-template-columns: minmax(0, 1fr); }
   .entry { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .entry-cta { justify-self: start; }
@@ -417,24 +421,25 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 @media (max-width: 600px) {
   body { font-size: 1rem; }
-  .hero { --wave-h: 40px; padding: 28px 0 calc(var(--wave-h) + 24px); }
-  .closing { --wave-h: 40px; padding-bottom: calc(var(--wave-h) + 40px); }
+  .hero { padding: 28px 0 40px; }
+  /* כתובת המחסן בשורה משלה, כדי שמפריד לא יישאר בתחילת שורה */
+  .hero-meta li:last-child { flex-basis: 100%; }
+  .hero-meta li:last-child::before { content: none; }
   .hero-lead { margin-top: var(--s-3); font-size: 1rem; line-height: 1.7; }
   .hero-actions { margin-top: var(--s-4); }
   .hero-inner { gap: var(--s-4); }
   /* במובייל הראיות הן רשימה קומפקטית: כל עובדה בשורה אחת או שתיים */
-  .hero-proof li { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 10px 0; }
-  .hero-proof strong { font-size: 1.02rem; }
-  .hero-proof span { font-size: 0.9rem; }
   .hero-area { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; align-content: center; gap: 0 10px; }
   .section-head { margin-bottom: var(--s-5); }
   .event-wide { padding-top: var(--s-4); }
-  .wedding-spec { grid-template-columns: minmax(0, 1fr); }
-  .wedding-spec div { padding: var(--s-2) 0; }
+  .wedding-flow { grid-template-columns: minmax(0, 1fr); border-inline-start: 1px solid var(--line-strong); padding-inline-start: var(--s-3); }
+  .wedding-flow > div { border-top: 0; padding: var(--s-1) 0 var(--s-3); }
+  .wedding-flow > div:not(.flow-span)::before { top: 14px; inset-inline-start: calc(-1 * var(--s-3) - 6px); }
+  .wedding-flow .flow-span { grid-template-columns: minmax(0, 1fr); }
   .group-title { margin-top: var(--s-6); }
   .entry { padding: var(--s-3) 0 var(--s-2); }
   .tags { gap: 6px; }
-  .gear-main { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .gear-main > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .gear-more { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .scope { margin-top: var(--s-6); }
   .form-grid { grid-template-columns: 1fr; }
@@ -480,7 +485,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 /* מצב ניגודיות גבוהה ב-Windows (פיקרינג): מסגרת שקופה הופכת לגלויה, כך שכפתורים ותגיות לא נעלמים */
 @media (forced-colors: active) {
-  .wave-edge::after { display: none; }
   .btn, .tag, .check span, .form-options { border: 1px solid CanvasText; }
   .check input:checked + span { outline: 2px solid Highlight; }
   .plain-list li::before { background: CanvasText; }
@@ -493,7 +497,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   body { font-size: 11pt; line-height: 1.5; color: #000; background: #fff; }
   .site-nav, .menu-toggle, .header-quote, .skip-link, .action-bar, .location-map, .nav-apps, .map-fallback, .order-form, .contact-list, .closing, .hero-actions, .entry-cta, .event-wide-head .btn, .tag::after, .faq summary::after { display: none !important; }
   .site-header { position: static; border: 0; }
-  .wave-edge::after { display: none; }
   .header-call { display: inline-flex !important; color: #000; }
   .section, .hero { padding: 18px 0; background: none !important; border: 0; }
   .section-head { margin-bottom: 14px; }
@@ -503,7 +506,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .faq details p { padding-bottom: 8px; }
   .order-intro::after { content: "טלפון ווואטסאפ: 052-7675138 · המחסן: כהנמן 64, בני ברק"; display: block; margin-top: 8px; font-weight: 600; }
   .footer { padding: 14px 0 0; color: #000; background: none; }
-  .hero, .hero h1, .hero-proof strong, .hero-proof span, .hero-lead, .footer a, .footer p, .footer li, .footer h2 { color: #000 !important; }
+  .hero, .hero h1, .hero-meta, .hero-lead, .footer a, .footer p, .footer li, .footer h2 { color: #000 !important; }
   a { text-decoration: none; }
 }
 

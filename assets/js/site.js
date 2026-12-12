@@ -232,7 +232,32 @@
     if (p.length !== 3) return iso;
     var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
     var days = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'];
-    return days[d.getDay()] + ', ' + p[2] + '/' + p[1] + '/' + p[0];
+    var heb = hebrewDate(d);
+    return days[d.getDay()] + ', ' + p[2] + '/' + p[1] + '/' + p[0] + (heb ? ' (' + heb + ')' : '');
+  }
+
+  /* התאריך העברי של אותו יום לועזי, באותיות: "ט״ז בטבת תשפ״ז". אם הדפדפן אינו תומך בלוח העברי, לא מוצג */
+  function gematria(n) {
+    var ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+    var tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+    var hundreds = ['', 'ק', 'ר', 'ש', 'ת'];
+    var out = '';
+    n = n % 1000;
+    while (n >= 400) { out += 'ת'; n -= 400; }
+    if (n >= 100) { out += hundreds[Math.floor(n / 100)]; n = n % 100; }
+    if (n === 15) out += 'טו';
+    else if (n === 16) out += 'טז';
+    else { out += tens[Math.floor(n / 10)] + ones[n % 10]; }
+    return out.length === 1 ? out + '׳' : out.slice(0, -1) + '״' + out.slice(-1);
+  }
+  function hebrewDate(d) {
+    try {
+      var parts = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d);
+      var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      var day = parseInt(get('day').replace(/\D/g, ''), 10), year = parseInt(get('year').replace(/\D/g, ''), 10), month = get('month');
+      if (!day || !year || !month || year < 5000) return '';
+      return gematria(day) + ' ב' + month + ' ' + gematria(year);
+    } catch (e) { return ''; }
   }
 
   function validate() {
