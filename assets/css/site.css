@@ -130,23 +130,9 @@ main [tabindex="-1"]:focus { outline: none; }
 .hero-area:hover { text-decoration-thickness: 2px; }
 
 /* תרשים האולם: קווים ניטרליים, רמקולים בזהב, טבעות כיסוי שקופות */
-.hero-plan { margin: 0; }
-.plan { display: block; width: 100%; height: auto; overflow: visible; }
-.plan-hall, .plan-zone, .plan-stage, .plan-floor, .plan-chuppah { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
-.plan-zone { stroke-dasharray: 5 5; }
-.plan-floor { fill: var(--surface); stroke: var(--line); }
-.plan-chuppah { stroke: var(--ink-soft); }
-.plan-divider { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 5 5; }
-.plan-spk { fill: var(--signal); }
-.plan-ring { fill: none; stroke: var(--signal); stroke-width: 1; opacity: 0.35; }
-.plan-mic { fill: none; stroke: var(--signal); stroke-width: 2; }
-.plan-label { fill: var(--ink); font-family: var(--font); font-size: 15px; font-weight: 600; text-anchor: middle; }
-.plan-small { fill: var(--ink-soft); font-size: 14px; }
-.hero-plan figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: var(--s-3); color: var(--ink-soft); font-size: 0.9rem; }
-.plan-key { display: inline-flex; align-items: center; gap: 8px; }
-.plan-key-spk { width: 8px; height: 12px; border-radius: 2px; background: var(--signal); }
-.plan-key-div { width: 22px; border-top: 2px dashed var(--ink-soft); }
-.plan-note { flex-basis: 100%; }
+.hero-film { margin: 0; }
+.film-title { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--s-3); color: var(--ink); font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; }
+.film-kicker { color: var(--ink-soft); font-family: var(--font); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
 
 /* מקטעים */
 .section { padding: var(--section-y) 0; }
@@ -372,7 +358,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
-  .hero-plan { max-width: 560px; }
+  .hero-film { max-width: 640px; }
   .event-wide { grid-template-columns: minmax(0, 1fr); }
   .entry { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .entry-cta { justify-self: start; }
@@ -493,8 +479,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 /* הדפסה (קרוג: "נוחות קטנה" שמחזירה אמון): מי שמדפיס בשביל בעל השמחה או הגבאי מקבל דף נקי עם פרטי הקשר.
    בלי תפריט, מפה, טופס ופס חיוג; השאלות הנפוצות נפתחות לפני ההדפסה (site.js). */
 /* סרט המותג: תמונת פתיחה בטעינה עצלה, והסרטון נטען רק בלחיצה */
-.section-film { padding-bottom: 0; }
-.film-frame { position: relative; margin: 0; aspect-ratio: 1112 / 624; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
+.film-frame { position: relative; margin: 0; aspect-ratio: 1112 / 624; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #000; box-shadow: 0 24px 60px rgb(0 0 0 / 55%); }
 .film-frame img, .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-play { position: absolute; inset: 0; display: block; color: var(--on-signal); text-decoration: none; }
 .film-btn { position: absolute; left: 50%; bottom: 7%; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 999px; background: var(--signal); font-weight: 600; transform: translateX(-50%); box-shadow: 0 10px 30px rgb(0 0 0 / 45%); transition: background-color 150ms ease; white-space: nowrap; }
@@ -504,7 +489,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 @media (max-width: 600px) { .film-btn { min-height: 46px; padding: 8px 16px; font-size: 0.95rem; } }
 
 @media print {
-  .section-film { display: none; }
+  .hero-film { display: none; }
   @page { margin: 14mm; }
   body { font-size: 11pt; line-height: 1.5; color: #000; background: #fff; }
   .site-nav, .menu-toggle, .header-quote, .skip-link, .action-bar, .location-map, .nav-apps, .map-fallback, .order-form, .contact-list, .closing, .hero-actions, .entry-cta, .event-wide-head .btn, .tag::after, .faq summary::after { display: none !important; }
