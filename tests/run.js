@@ -148,8 +148,8 @@ function nextSaturday(minDays) {
     check('אין קו כפול בין הסיום לפוטר', /\.closing \{[^}]*border-bottom: 0/.test(css));
     check('כותרות המדורים בלי קו זהב מתחתיהן', !/section-title::after/.test(css));
     check('כותרות בגופן התצוגה המקומי (Frank Ruhl Libre), עם רישיון OFL', /@font-face \{ font-family: "Frank Ruhl";[^}]*frank-ruhl-hebrew-500\.woff2/.test(css) && /h1, h2,[^{]*\{ font-family: var\(--font-display\)/.test(css) && fs.existsSync(path.join(ROOT, 'assets/fonts/OFL-FrankRuhlLibre.txt')));
-    { /* זהב רק לפעולה הראשית, למיקוד, לבחירת טקסט ולמקורות הצליל בתרשים */
-      const allowed = /btn-primary|nav-quote|skip-link|focus|::selection|^html$|\.plan-|accent/;
+    { /* זהב רק לפעולה הראשית, לכפתור הצפייה בסרט, למיקוד, לבחירת טקסט ולמקורות הצליל בתרשים */
+      const allowed = /btn-primary|nav-quote|skip-link|film-btn|focus|::selection|^html$|\.plan-|accent/;
       const offenders = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(m => /var\(--signal\)/.test(m[2])).map(m => m[1].trim()).filter(sel => !sel.split(',').every(x => allowed.test(x.trim())));
       check('זהב שמור לפעולה הראשית (ולמיקוד ולתרשים): קווים, תגיות וקישורים בגוון ניטרלי', offenders.length === 0, offenders);
     }
@@ -184,6 +184,7 @@ function nextSaturday(minDays) {
   check('sitemap: כתובת אחת, הדף הראשי', (sitemap.match(/<loc>/g) || []).length === 1 && sitemap.includes('<loc>https://natank0.github.io/klein-productions/</loc>'));
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   check('robots: מאפשר סריקה ומפנה למפת האתר', /User-agent:\s*\*/.test(robots) && /Allow:\s*\//.test(robots) && robots.includes('Sitemap: https://natank0.github.io/klein-productions/sitemap.xml'));
+  check('סרט המותג: מקטע אחרי הפתיחה, תמונת פתיחה עצלה, וסרטון מקומי עד 4MB שנטען רק בלחיצה', (() => { const m = (index.match(/<section class="section section-film"[\s\S]*?<\/section>/) || [''])[0]; const f = path.join(ROOT, 'assets/video/klein-film.mp4'); return index.indexOf('section-film') > index.indexOf('class="hero"') && index.indexOf('section-film') < index.indexOf('id="events"') && /<img [^>]*loading="lazy"/.test(m) && !/<video/.test(m) && /data-film="assets\/video\/klein-film\.mp4"/.test(m) && fs.existsSync(f) && fs.statSync(f).size <= 4 * 1024 * 1024; })());
   check('עמוד בית שמש לא קיים', !fs.existsSync(path.join(ROOT, 'beit-shemesh')));
 
   const srv = process.env.QA_BASE ? null : await serve();

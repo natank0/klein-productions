@@ -362,4 +362,24 @@
       status.textContent = 'אפשר להעתיק את הטקסט המסומן.';
     }
   });
+  /* סרט המותג: הסרטון נטען רק אחרי לחיצה, כדי לא להכביד על טעינת הדף */
+  document.querySelectorAll('.film-play[data-film]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var v = document.createElement('video');
+      v.src = link.getAttribute('data-film');
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('width', '1112');
+      v.setAttribute('height', '624');
+      var img = link.querySelector('img');
+      if (img) v.poster = img.currentSrc || img.src;
+      v.setAttribute('aria-label', 'הסרט של קליין הפקות');
+      link.replaceWith(v);
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  });
 })();
