@@ -497,7 +497,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .film-frame { position: relative; margin: 0; aspect-ratio: 1112 / 624; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
 .film-frame img, .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-play { position: absolute; inset: 0; display: block; color: var(--on-signal); text-decoration: none; }
-.film-btn { position: absolute; left: 50%; top: 50%; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 999px; background: var(--signal); font-weight: 600; transform: translate(-50%, -50%); box-shadow: 0 10px 30px rgb(0 0 0 / 45%); transition: background-color 150ms ease; white-space: nowrap; }
+.film-btn { position: absolute; left: 50%; bottom: 7%; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 999px; background: var(--signal); font-weight: 600; transform: translateX(-50%); box-shadow: 0 10px 30px rgb(0 0 0 / 45%); transition: background-color 150ms ease; white-space: nowrap; }
 .film-btn .icon { fill: currentColor; stroke: none; }
 .film-play:hover .film-btn, .film-play:focus-visible .film-btn { background: var(--signal-hover); }
 .film-play:focus-visible { outline-offset: -6px; }
