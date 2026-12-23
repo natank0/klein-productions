@@ -131,8 +131,6 @@ main [tabindex="-1"]:focus { outline: none; }
 
 /* תרשים האולם: קווים ניטרליים, רמקולים בזהב, טבעות כיסוי שקופות */
 .hero-film { margin: 0; }
-.film-title { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--s-3); color: var(--ink); font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; }
-.film-kicker { color: var(--ink-soft); font-family: var(--font); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
 
 /* מקטעים */
 .section { padding: var(--section-y) 0; }
