@@ -254,8 +254,11 @@ function nextSaturday(minDays) {
     const p = await c.newPage(); let bytes = 0; const types = {};
     p.on('response', async r => { if (!r.url().startsWith(ORIGIN)) return; try { const b = (await r.body()).length; bytes += b; const t = r.request().resourceType(); types[t] = (types[t] || 0) + b; } catch (e) { /* redirect */ } });
     await p.goto(BASE, { waitUntil: 'networkidle' });
+    const first = bytes; const firstTypes = { ...types };
+    check('משקל הטעינה הראשונה מהאתר (בלי מפת Google) ≤ 150KB', first <= 150 * 1024, Math.round(first / 1024) + 'KB ' + JSON.stringify(firstTypes));
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400);
-    check('משקל הדף מהאתר (בלי מפת Google) ≤ 150KB', bytes <= 150 * 1024, Math.round(bytes / 1024) + 'KB ' + JSON.stringify(types));
+    /* 23.12.2026: צילומי "מהשטח" נטענים בגלילה (lazy), ולכן התקרה אחרי גלילה עד הסוף גבוהה יותר */
+    check('משקל הדף אחרי גלילה עד הסוף (כולל צילומי מהשטח בטעינה עצלה) ≤ 260KB', bytes <= 260 * 1024, Math.round(bytes / 1024) + 'KB ' + JSON.stringify(types));
     const dom = await p.evaluate(() => ({ maps: document.querySelectorAll('iframe').length, dialogs: document.querySelectorAll('dialog').length, addr: document.querySelector('.address-card strong').textContent }));
     check('DOM: מפה אחת, בלי חלונות גלריה, כתובת נכונה', dom.maps === 1 && dom.dialogs === 0 && dom.addr === 'כהנמן 64, בני ברק', dom);
     await c.close();
