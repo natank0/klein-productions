@@ -382,4 +382,36 @@
       if (p && p.catch) p.catch(function () {});
     });
   });
+  /* קווי הפרדה בקצב מוזיקלי: הפסים נבנים כאן, ומונפשים רק כשהקו על המסך */
+  var beats = document.querySelectorAll('.beat[data-beat]');
+  if (beats.length) {
+    var seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    beats.forEach(function (el) {
+      var kind = el.getAttribute('data-beat');
+      var hero = el.classList.contains('beat-hero');
+      var n = hero ? 72 : 56;
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < n; k++) {
+        var x = k / (n - 1), dist = Math.abs(x - 0.5) * 2;
+        var env = Math.pow(1 - dist, 1.4);
+        var h, d, t;
+        if (kind === 'travel') { h = 0.25 + 0.75 * env * (0.6 + 0.4 * Math.sin(k * 0.7)); d = k * 0.05; t = 1.2; }
+        else if (kind === 'meter') { h = 0.2 + 0.8 * env * (0.4 + 0.6 * rnd()); d = -rnd() * 1.4; t = 0.7 + rnd() * 0.7; }
+        else { h = 0.2 + 0.8 * env * (0.55 + 0.45 * rnd()); d = dist * 0.7; t = 1.05; }
+        var b = document.createElement('i');
+        b.style.cssText = '--h:' + h.toFixed(3) + ';--o:' + (0.15 + 0.85 * env).toFixed(2) + ';--d:' + d.toFixed(2) + 's;--t:' + t.toFixed(2) + 's';
+        frag.appendChild(b);
+      }
+      el.appendChild(frag);
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+      });
+      beats.forEach(function (el) { io.observe(el); });
+    } else {
+      beats.forEach(function (el) { el.classList.add('is-live'); });
+    }
+  }
 })();

@@ -149,7 +149,7 @@ function nextSaturday(minDays) {
     check('כותרות המדורים בלי קו זהב מתחתיהן', !/section-title::after/.test(css));
     check('כותרות בגופן התצוגה המקומי (Frank Ruhl Libre), עם רישיון OFL', /@font-face \{ font-family: "Frank Ruhl";[^}]*frank-ruhl-hebrew-500\.woff2/.test(css) && /h1, h2,[^{]*\{ font-family: var\(--font-display\)/.test(css) && fs.existsSync(path.join(ROOT, 'assets/fonts/OFL-FrankRuhlLibre.txt')));
     { /* זהב רק לפעולה הראשית, לכפתור הצפייה בסרט, למיקוד, לבחירת טקסט ולמקורות הצליל בתרשים */
-      const allowed = /btn-primary|nav-quote|skip-link|film-btn|focus|::selection|^html$|accent/;
+      const allowed = /btn-primary|nav-quote|skip-link|film-btn|beat|focus|::selection|^html$|accent/;
       const offenders = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(m => /var\(--signal\)/.test(m[2])).map(m => m[1].trim()).filter(sel => !sel.split(',').every(x => allowed.test(x.trim())));
       check('זהב שמור לפעולה הראשית (ולמיקוד ולתרשים): קווים, תגיות וקישורים בגוון ניטרלי', offenders.length === 0, offenders);
     }
@@ -185,6 +185,7 @@ function nextSaturday(minDays) {
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   check('robots: מאפשר סריקה ומפנה למפת האתר', /User-agent:\s*\*/.test(robots) && /Allow:\s*\//.test(robots) && robots.includes('Sitemap: https://natank0.github.io/klein-productions/sitemap.xml'));
   check('סרט המותג בפתיחה בלי כותרת טקסט, תמונת פתיחה עצלה, וסרטון מקומי עד 4MB שנטען רק בלחיצה', (() => { const m = (index.match(/<figure class="hero-film"[\s\S]*?<\/figure>/) || [''])[0]; const f = path.join(ROOT, 'assets/video/klein-film.mp4'); const hero = (index.match(/<section class="hero"[\s\S]*?<\/section>/) || [''])[0]; return hero.includes(m) && m.length > 0 && !/figcaption|film-title/.test(m) && /<img [^>]*loading="lazy"/.test(m) && !/<video/.test(m) && /data-film="assets\/video\/klein-film\.mp4"/.test(m) && fs.existsSync(f) && fs.statSync(f).size <= 4 * 1024 * 1024; })());
+  check('קווי הפרדה בקצב מוזיקלי: אחרי הפתיחה ובין המקטעים, בלי קבצים, מוסתרים מקוראי מסך, ועוצרים בהעדפת תנועה מופחתת', (() => { const css = fs.readFileSync(path.join(ROOT, 'assets/css/site.css'), 'utf8'); const beats = [...index.matchAll(/<div class="beat[^"]*" data-beat="(pulse|travel|meter)" aria-hidden="true"><\/div>/g)]; return beats.length >= 5 && /<\/section>\s*<div class="beat beat-hero"/.test(index) && /prefers-reduced-motion: reduce\) \{ \.beat i \{ animation: none; \}/.test(css) && !/url\([^)]*beat/.test(css); })());
   check('עמוד בית שמש לא קיים', !fs.existsSync(path.join(ROOT, 'beit-shemesh')));
 
   const srv = process.env.QA_BASE ? null : await serve();

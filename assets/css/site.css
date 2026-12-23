@@ -483,6 +483,18 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .field-item figcaption { margin-top: var(--s-1); color: var(--ink-soft); font-size: 0.92rem; }
 @media (max-width: 1060px) { .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .field-grid { gap: var(--s-4) var(--s-2); } }
+/* קווי הפרדה בקצב מוזיקלי: פסי זהב שנבנים ב-JS, בלי קבצים. מונפשים רק כשהם על המסך. בלי JS נשאר קו שיער */
+.beat { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; height: 40px; overflow: hidden; background: var(--card); }
+.beat::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--signal) 30%, var(--signal) 70%, transparent); opacity: 0.35; }
+.beat-hero { height: 72px; gap: 4px; background: var(--hero-bg); }
+.beat i { position: relative; flex: 0 0 auto; width: 2px; height: 100%; border-radius: 2px; background: var(--signal); opacity: var(--o, 0.6); transform: scaleY(var(--h, 0.4)); transform-origin: 50% 50%; animation: beat var(--t, 1.1s) ease-in-out var(--d, 0s) infinite alternate; animation-play-state: paused; will-change: transform; }
+.beat-hero i { width: 3px; }
+.beat.is-live i { animation-play-state: running; }
+@keyframes beat { from { transform: scaleY(calc(var(--h, 0.4) * 0.18)); } to { transform: scaleY(var(--h, 0.4)); } }
+@media (max-width: 600px) { .beat { height: 32px; gap: 3px; } .beat-hero { height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .beat i { animation: none; } }
+@media (forced-colors: active) { .beat i { background: CanvasText; } }
+
 /* סרט המותג: תמונת פתיחה בטעינה עצלה, והסרטון נטען רק בלחיצה */
 .film-frame { position: relative; margin: 0; aspect-ratio: 1112 / 624; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #000; box-shadow: 0 24px 60px rgb(0 0 0 / 55%); }
 .film-frame img, .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -494,6 +506,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 @media (max-width: 600px) { .film-btn { min-height: 46px; padding: 8px 16px; font-size: 0.95rem; } }
 
 @media print {
+  .beat { display: none; }
   .hero-film { display: none; }
   @page { margin: 14mm; }
   body { font-size: 11pt; line-height: 1.5; color: #000; background: #fff; }
