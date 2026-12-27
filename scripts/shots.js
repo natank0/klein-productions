@@ -9,10 +9,10 @@ const fs = require('fs');
     const c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
     const p = await c.newPage();
     await p.goto(base, { waitUntil: 'networkidle' });
-    await p.screenshot({ path: `${out}/${name}-top.png` });
+    await p.screenshot({ path: `${out}/${name}-top.jpg`, type: 'jpeg', quality: 70 });
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
     await p.waitForTimeout(2500);
-    await p.screenshot({ path: `${out}/${name}-full.png`, fullPage: true });
+    await p.screenshot({ path: `${out}/${name}-full.jpg`, type: 'jpeg', quality: 60, fullPage: true });
     await c.close();
   }
   await browser.close();
