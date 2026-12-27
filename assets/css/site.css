@@ -179,8 +179,6 @@ main [tabindex="-1"]:focus { outline: none; }
 .entry-cta { justify-self: end; margin-top: 2px; }
 
 /* מקומות מוכנים למדיה מאושרת (ראו README). לא בשימוש עד שיש חומר מאושר */
-.event-wide-media { grid-column: 1 / -1; margin: 0; aspect-ratio: 21 / 8; overflow: hidden; background: var(--surface); }
-.event-wide-media img, .event-wide-media video { width: 100%; height: 100%; object-fit: cover; }
 
 /* ציוד ושירות: קטלוג. ציוד לפי שימוש, ושם היצרן אחריו */
 .catalog-title { margin: 0 0 var(--s-3); font-size: var(--fs-h3); font-weight: 600; }
@@ -477,16 +475,15 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 /* הדפסה (קרוג: "נוחות קטנה" שמחזירה אמון): מי שמדפיס בשביל בעל השמחה או הגבאי מקבל דף נקי עם פרטי הקשר.
    בלי תפריט, מפה, טופס ופס חיוג; השאלות הנפוצות נפתחות לפני ההדפסה (site.js). */
-/* שכבת יוקרה (27.12.2026): מסגרת זהב לסרט, כותרת הסיום בזהב, כותרת עליונה שקופה למחצה.
-   הכול CSS בלבד, בלי קבצים. הזהב כאן הוא עיטור בגוון רך (לא צבע הפעולה), כדי שהכפתורים יישארו הבולטים */
-.hero h1 { letter-spacing: -0.005em; text-shadow: 0 2px 24px rgb(0 0 0 / 35%); }
+/* שכבת יוקרה (27.12.2026): מסגרת זהב לסרט, כותרת סיום בזהב רך, כותרת עליונה שקופה */
 .hero-film .film-frame { border-color: rgb(212 166 79 / 38%); box-shadow: 0 0 0 1px rgb(212 166 79 / 10%), 0 28px 70px rgb(0 0 0 / 55%), 0 0 90px rgb(212 166 79 / 8%); }
 .closing { background-color: var(--surface); background-image: radial-gradient(ellipse 55% 90% at 50% 120%, rgb(212 166 79 / 12%), transparent 70%); }
 .closing .section-title { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); color: transparent; background: linear-gradient(180deg, #f6e3b0, #c9a45e); -webkit-background-clip: text; background-clip: text; }
 .site-header { background: rgb(34 28 39 / 88%); -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); }
 .tag:hover { border-color: #c9a45e; }
-@media (forced-colors: active) { .closing .section-title { color: CanvasText; background: none; } @media print { 
-/* קווי הפרדה בקצב מוזיקלי: פסי זהב שנבנים ב-JS, בלי קבצים. מתנגנים כמה שניות כשהקו נכנס למסך (שלוש פעימות, פחות מ-5 שניות) ונעצרים על צורת גל. בלי JS נשאר קו שיער */
+@media (forced-colors: active) { .closing .section-title { color: CanvasText; background: none; } }
+@media print { .closing .section-title { color: #000; background: none; } }
+/* קווי הפרדה בקצב מוזיקלי: פסים נבנים ב-JS, שלוש פעימות בכניסה למסך (ראו README) */
 .beat { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; height: 40px; overflow: hidden; background: var(--card); }
 .beat::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--signal) 30%, var(--signal) 70%, transparent); opacity: 0.35; }
 .beat-hero { height: 72px; gap: 4px; background: var(--hero-bg); }
