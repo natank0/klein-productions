@@ -477,13 +477,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 /* הדפסה (קרוג: "נוחות קטנה" שמחזירה אמון): מי שמדפיס בשביל בעל השמחה או הגבאי מקבל דף נקי עם פרטי הקשר.
    בלי תפריט, מפה, טופס ופס חיוג; השאלות הנפוצות נפתחות לפני ההדפסה (site.js). */
-/* מהשטח: ארבעה צילומים בטעינה עצלה */
-.field-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
-.field-item { margin: 0; }
-.field-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.field-item figcaption { margin-top: var(--s-1); color: var(--ink-soft); font-size: 0.92rem; }
-@media (max-width: 1060px) { .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .field-grid { gap: var(--s-4) var(--s-2); } }
 /* קווי הפרדה בקצב מוזיקלי: פסי זהב שנבנים ב-JS, בלי קבצים. מתנגנים כמה שניות כשהקו נכנס למסך (שלוש פעימות, פחות מ-5 שניות) ונעצרים על צורת גל. בלי JS נשאר קו שיער */
 .beat { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; height: 40px; overflow: hidden; background: var(--card); }
 .beat::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--signal) 30%, var(--signal) 70%, transparent); opacity: 0.35; }
